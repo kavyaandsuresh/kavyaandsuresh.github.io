@@ -3,22 +3,28 @@
 <head>
 <meta charset="utf-8">
 <title>Kavya and Suresh</title>
-<meta name="claude:search" content="A wedding page for Kavya and Suresh, made for phones and opened from a QR code at each table. Guests see the day's details and running order, swipe through photos, play a short quiz about the couple and check a leaderboard. Hot pink, marigold and plum, with hanging marigold garlands. Also called a wedding website or wedding trivia game.">
+<meta name="claude:search" content="A wedding page for Kavya and Suresh, made for phones and opened from a QR code at each table. Guests see the day's details and running order, swipe through photos, play a short quiz about the couple and check a leaderboard. Royal blue and gold with swaying flower garlands, falling petals and an animated podium. Also called a wedding website or wedding trivia game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#b8124f">
+<meta name="theme-color" content="#1a4bc4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a4bc4'/%3E%3Cg fill='none' stroke-width='3.5'%3E%3Ccircle cx='12.5' cy='16' r='6.5' stroke='%23fff'/%3E%3Ccircle cx='19.5' cy='16' r='6.5' stroke='%23f7c23c'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
 <style>
-:root{color-scheme:light;--pink:#b8124f;--deep:#8f0a3c;--gold:#ffb21e;--plum:#3d0a2a;--blush:#ffe1ea;--white:#fff}
-*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--blue:#1a4bc4;--deep:#0b1f63;--gold:#f7c23c;--ink:#0a1230;--black:#0e0e12;--white:#fff}
+*,*::before{box-sizing:border-box}*{min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--pink);color:var(--plum);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:64px}
+body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:64px}
 h1,h2,h3,.big{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(38px,11vw,52px)}p{margin:0}[hidden]{display:none!important}
 section{padding:56px max(20px,calc(50vw - 270px))}
-button,.btn{font:700 18px/1.2 Mukta,system-ui,sans-serif;min-height:54px;border:0;border-radius:27px;padding:14px 28px;background:var(--gold);color:var(--plum);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+button,.btn{font:700 18px/1.2 Mukta,system-ui,sans-serif;min-height:54px;border:0;border-radius:27px;padding:14px 28px;background:var(--gold);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
 button:disabled{opacity:1;cursor:default}
-:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .dark :focus-visible,.hero :focus-visible{outline-color:#fff}
+@keyframes rise{from{transform:translateY(26px);opacity:0}}
+@keyframes slide{from{transform:translateX(28px);opacity:0}}
+@keyframes pop{40%{transform:scale(1.05)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.bit{position:fixed;z-index:9;width:11px;height:15px;border-radius:70% 0;pointer-events:none;left:0;top:0}
 .note{font-size:14px;line-height:1.4}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -75,10 +81,21 @@ const WEDDING = {
 </script>
 
 <style>
-.strip{background:var(--plum);color:#fff;text-align:center;padding:8px 20px;font-size:14px;line-height:1.35}
-.hero{position:relative;min-height:calc(100svh - 64px);padding:0 20px 30px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;overflow:hidden;background:linear-gradient(#d01b5f,var(--pink) 60%,var(--deep))}
-#curtain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero>*:not(#curtain){position:relative}
+.strip{background:var(--ink);color:#fff;text-align:center;padding:8px 20px;font-size:14px;line-height:1.35}
+.hero{position:relative;min-height:calc(100svh - 64px - var(--strip,0px));padding:0 20px 30px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;overflow:hidden;background:linear-gradient(#2f6af0,var(--blue) 50%,var(--deep))}
+#curtain{position:absolute;inset:0;pointer-events:none}
+#curtain svg{position:absolute;top:0;width:60px;overflow:visible;transform-origin:50% 0;animation:drop 1.1s cubic-bezier(.2,.9,.3,1.1) backwards,sway var(--t) ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + 1.1s)}
+@keyframes drop{from{transform:translateY(-105%)}}
+@keyframes sway{25%{transform:rotate(1.7deg)}75%{transform:rotate(-1.7deg)}}
+#curtain i{position:absolute;top:-24px;width:11px;height:15px;border-radius:70% 0;animation:fall var(--t) linear var(--d) infinite}
+@keyframes fall{to{transform:translate(var(--x),105svh) rotate(620deg)}}
+.off *{animation-play-state:paused!important}
+.hero h1 span{display:block;animation:rise .8s .35s backwards}.hero h1 span:last-child{animation-delay:.6s}
+#rings{overflow:visible}#rings .a{animation:fromL 1.3s .5s cubic-bezier(.2,.8,.3,1) backwards}#rings .b{animation:fromR 1.3s .5s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes fromL{from{transform:translateX(-300px)}}@keyframes fromR{from{transform:translateX(300px)}}
+.hero .btn{animation:glow 2.6s 2s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.035)}}
+.hero>*:not(#curtain,#defs){position:relative}
 .hero h1{font-size:clamp(62px,19.5vw,104px);line-height:.9;padding-top:150px}
 .hero h1 i{display:block;font:600 21px/1.7 Mukta,system-ui,sans-serif}
 #rings{width:min(76vw,310px);height:auto;margin:12px 0 8px}
@@ -88,9 +105,10 @@ const WEDDING = {
 </style>
 <div class="strip" id="strip" hidden>Preview: the running order and quiz are samples</div>
 <header class="hero" id="top">
-  <svg id="curtain" aria-hidden="true"></svg>
-  <h1>Kavya <i>and</i> Suresh</h1>
-  <svg id="rings" viewBox="0 0 310 170" role="img" aria-label="Two flower garlands linked together"></svg>
+  <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+  <div id="curtain" aria-hidden="true"></div>
+  <h1><span>Kavya</span> <i>and</i> <span>Suresh</span></h1>
+  <svg id="rings" viewBox="0 0 310 170" role="img" aria-label="A white garland and a black garland linked together"></svg>
   <p>Welcome. We&rsquo;re so happy you&rsquo;re here to celebrate with us.</p>
   <a class="btn" href="#quiz">Play the quiz</a>
 </header>
@@ -100,8 +118,12 @@ const WEDDING = {
 .where{margin:22px 0 30px;display:grid;gap:14px}
 .where dt{font-size:15px;font-weight:600}.where dd{margin:0;font-size:22px;line-height:1.25;font-weight:700}
 .where a{color:inherit;font-size:17px;display:inline-block;padding:10px 0}
-#plan{list-style:none;margin:0;padding:0;border-top:2px solid var(--plum)}
-#plan li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #3d0a2a55;align-items:baseline}
+#plan{list-style:none;margin:0;padding:0;position:relative}
+#plan::before{content:"";position:absolute;left:8px;top:26px;bottom:26px;width:4px;border-radius:2px;background:var(--blue);transform-origin:0 0}
+#plan li{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:13px 0 13px 36px;align-items:baseline}
+#plan li::before{content:"";position:absolute;left:0;top:19px;width:20px;height:20px;border-radius:50%;background:var(--white);border:5px solid var(--blue)}
+.in #plan::before{animation:grow 1.3s ease-out}.in #plan li{animation:slide .5s calc(var(--i)*.13s) backwards}
+@keyframes grow{from{transform:scaleY(0)}}
 #plan b{font-weight:600}#plan span{font-size:20px;font-weight:700;line-height:1.25}
 </style>
 <section id="today">
@@ -114,13 +136,15 @@ const WEDDING = {
 </section>
 
 <style>
-#couple{background:var(--blush);padding-inline:0}
+#couple{background:var(--white);color:var(--black);padding-inline:0}
+#couple.in figure{animation:slide .7s calc(var(--i)*.14s) backwards}
 #couple>h2,#couple>p{padding-inline:max(20px,calc(50vw - 270px))}
 #story{margin-top:16px;font-size:18px}
 #reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(20px,calc(50vw - 270px)) 8px;scroll-padding-inline:max(20px,calc(50vw - 270px));scrollbar-width:none}
 #reel::-webkit-scrollbar{display:none}
 #reel figure{flex:0 0 min(78vw,340px);margin:0;scroll-snap-align:start}
-#reel img,#reel svg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:170px 170px 14px 14px;background:var(--pink)}
+#reel img,#reel svg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:170px 170px 14px 14px;background:var(--blue);border:6px solid var(--black)}
+#reel figure:nth-child(even)>:first-child{border-color:var(--gold)}
 #reel figcaption{padding:12px 4px 0;font-size:19px;font-weight:700}
 #reel small{display:block;font-size:14px;font-weight:400}
 </style>
@@ -131,24 +155,25 @@ const WEDDING = {
 </section>
 
 <style>
-#quiz{background:var(--plum);color:#fff;min-height:calc(100svh - 64px);display:flex;flex-direction:column}
+#quiz{background:var(--deep);color:#fff;min-height:calc(100svh - 64px);display:flex;flex-direction:column}
 #quiz p{max-width:32em}
 #join{display:grid;gap:18px;margin-top:22px}
 label{font-weight:600;display:grid;gap:6px}
-input{font:600 20px/1.2 Mukta,system-ui,sans-serif;min-height:54px;width:100%;border:2px solid #fff;border-radius:14px;padding:12px 16px;background:#fff;color:var(--plum)}
+input{font:600 20px/1.2 Mukta,system-ui,sans-serif;min-height:54px;width:100%;border:2px solid #fff;border-radius:14px;padding:12px 16px;background:#fff;color:var(--ink)}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px}
 #err{color:var(--gold);font-weight:600}
 #play,#done{margin-top:6px;display:flex;flex-direction:column;flex:1}
-.bar{height:8px;border-radius:4px;background:#ffffff2e;margin:8px 0 26px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .3s}
+.bar{height:8px;border-radius:4px;background:#ffffff33;margin:8px 0 26px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .3s}
 #ask{font-size:clamp(30px,8.4vw,40px);line-height:1.12;margin-bottom:24px;outline:0}
 #opts{display:grid;gap:12px}
-#opts button{justify-content:space-between;gap:12px;text-align:left;border-radius:16px;min-height:62px;background:#fff;color:var(--plum);padding:14px 18px}
+#opts button{justify-content:space-between;gap:12px;text-align:left;border-radius:16px;min-height:62px;background:#fff;color:var(--ink);padding:14px 18px}
 #opts small{font-size:14px;font-weight:700;flex:none}
-#opts button.right{background:var(--gold)}
-#opts button.wrong{background:#f3a9c2}
-#opts button.dim{background:#6b3f59;color:#fff}
+#opts button.right{background:var(--gold);animation:pop .45s}
+.deal #ask{animation:slide .4s}.deal #opts button{animation:rise .4s calc(var(--i)*.07s + .1s) backwards}#done .big{animation:pop .7s .9s}
+#opts button.wrong{background:var(--black);color:#fff;animation:shake .4s}
+#opts button.dim{background:#33498f;color:#fff}
 #say{margin:18px 0;min-height:1.5em;font-size:18px;font-weight:600}
-#next{margin-top:auto}
+#next{margin-top:auto;scroll-margin-bottom:84px}
 #done .big{font-size:clamp(84px,28vw,130px);color:var(--gold);line-height:1}
 #done .btn,#done button{margin-top:18px}
 #sent{margin-top:10px}
@@ -187,22 +212,26 @@ input{font:600 20px/1.2 Mukta,system-ui,sans-serif;min-height:54px;width:100%;bo
 </section>
 
 <style>
-#board{background:var(--pink);color:#fff;min-height:70svh}
+#board{background:var(--blue);color:#fff;min-height:70svh}
 #bnote{margin-top:12px}
-#podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-top:28px;text-align:center}
-#podium div{border-radius:14px 14px 0 0;background:var(--gold);color:var(--plum);padding:14px 6px;display:flex;flex-direction:column;justify-content:space-between}
-#podium b{font-size:18px;line-height:1.15;overflow-wrap:anywhere}#podium .big{font-size:40px}
-#podium .p1{min-height:190px}#podium .p2{min-height:156px;background:#ffcf73}#podium .p3{min-height:134px;background:#ffe0a3}
+#podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-top:56px;text-align:center}
+#podium div{position:relative;border-radius:14px 14px 0 0;background:var(--gold);color:var(--ink);padding:14px 6px;display:flex;flex-direction:column;justify-content:space-between;transform-origin:50% 100%}
+#podium b{font-size:18px;line-height:1.15;overflow-wrap:anywhere}#podium .big{font-size:40px}#podium .n{font-size:24px}
+#podium .p1{min-height:200px;padding-top:26px}#podium .p2{min-height:160px;background:var(--white)}#podium .p3{min-height:138px;background:var(--black);color:#fff}
 #podium small{font-size:14px;font-weight:600}
+#podium .up{animation:up .7s cubic-bezier(.2,.9,.3,1.15) backwards}#podium .p2.up{animation-delay:.35s}#podium .p1.up{animation-delay:.7s}
+@keyframes up{from{transform:scaleY(0)}}
+#podium svg{position:absolute;left:50%;top:-31px;width:52px;margin-left:-26px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(3deg)}}
 #rows{list-style:none;margin:0;padding:0;border-top:4px solid var(--gold)}
 #rows li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid #ffffff40}
 #rows b{font-size:19px;overflow-wrap:anywhere;line-height:1.2}#rows small{display:block;font-size:14px;font-weight:400}
 #rows .pts{font-size:20px;font-weight:700}
-#rows .me{background:#fff;color:var(--plum);border-radius:12px;padding-inline:10px}
+#rows .me{background:#fff;color:var(--ink);border-radius:12px;padding-inline:10px}
 footer{background:var(--deep);color:#fff;text-align:center;padding:36px 20px 44px}footer .big{font-size:30px}
-nav{position:fixed;inset:auto 0 0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -1px 0 #3d0a2a33}
-nav a{min-height:64px;display:grid;place-items:center;color:var(--plum);text-decoration:none;font-weight:600;font-size:16px;border-top:4px solid transparent}
-nav a[aria-current]{border-color:var(--pink);color:var(--pink);font-weight:700}
+nav{position:fixed;inset:auto 0 0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -1px 0 #0a123033}
+nav a{min-height:64px;display:grid;place-items:center;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;border-top:4px solid transparent}
+nav a[aria-current]{border-color:var(--blue);color:var(--blue);font-weight:700}
 </style>
 <section id="board" class="dark">
   <h2>Leaderboard</h2>
@@ -234,9 +263,11 @@ const bloom = (r, n, wob) => {           // one ruffled ring of petals
 const flower = (id, a, b, c, d) => `<symbol id="${id}" viewBox="-16 -16 32 32" overflow="visible">
   <path d="${bloom(16,11,.16)}" fill="${a}"/><path d="${bloom(12,9,.18)}" fill="${b}"/>
   <path d="${bloom(8,7,.2)}" fill="${c}"/><path d="${bloom(4,5,.25)}" fill="${d}"/></symbol>`;
-const defs = '<defs>' + flower('fo','#d9480f','#f76707','#ff8c1a','#d9480f') + flower('fy','#f08c00','#ffb21e','#ffd05c','#f08c00') + flower('fw','#f3c4d3','#ffe9f0','#fff','#ffd05c') + '</defs>';
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('defs').innerHTML = flower('fo','#c98508','#e8a81c','#f7c23c','#b87400') + flower('fy','#e0a01a','#f7c23c','#ffe08a','#c98508')
+  + flower('fb','#2458d8','#5c90f5','#a9c8ff','#fff') + flower('fw','#c3d1f2','#e8eeff','#fff','#f7c23c') + flower('fk','#000','#15151b','#33333f','#f7c23c');
 const at = (id, x, y, s) => `<use href="#${id}" x="${(x - s/2).toFixed(1)}" y="${(y - s/2).toFixed(1)}" width="${s}" height="${s}"/>`;
-const leaf = (x, y, r) => `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})" d="M0 0C7-9 20-9 28 0 20 7 7 7 0 0Z" fill="#2f7d3b"/>`;
+const leaf = (x, y, r) => `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})" d="M0 0C7-9 20-9 28 0 20 7 7 7 0 0Z" fill="#fff"/>`;
 
 const curtain = $('curtain');
 let lastW = 0;
@@ -244,33 +275,57 @@ const drawCurtain = () => {
   const w = curtain.clientWidth, h = curtain.clientHeight;
   if (!w || w === lastW) return;          // ignore address-bar height changes
   lastW = w;
-  const n = Math.max(9, Math.round(w / 44) | 1), gap = w / (n - 1), s = 27;
-  let o = defs;
+  const n = Math.max(9, Math.round(w / 44) | 1), gap = w / (n - 1);
+  let o = '';
   for (let i = 0; i < n; i++) {
-    const x = i * gap, e = Math.abs(i / (n - 1) * 2 - 1);
-    const len = 46 + Math.pow(e, 2.4) * h * .5 + (i % 2) * 22, k = Math.round(len / 21);
-    for (let j = 0; j < k; j++) o += at((i + (j / 3 | 0)) % 2 ? 'fo' : 'fy', x, j * 21 - 4, s);
-    const y = k * 21 - 8;
-    o += leaf(x, y, 62) + leaf(x, y, 118) + at('fw', x, y + 4, 22);
+    const e = Math.abs(i / (n - 1) * 2 - 1), len = 46 + Math.pow(e, 2.4) * h * .5 + (i % 2) * 22, k = Math.round(len / 21), y = k * 21 - 8;
+    let f = '';
+    for (let j = 0; j < k; j++) f += at((i + (j / 3 | 0)) % 3 === 2 ? 'fb' : j % 2 ? 'fo' : 'fy', 30, j * 21 - 4, 27);
+    f += leaf(30, y, 62) + leaf(30, y, 118) + at('fw', 30, y + 4, 22);
+    o += `<svg height="${y + 30}" style="left:${(i * gap - 30).toFixed(1)}px;--d:${(e * .35).toFixed(2)}s;--t:${(5 + i * 7 % 4 * .7).toFixed(1)}s">${f}</svg>`;
   }
+  for (let i = 0; i < 12; i++) o += `<i style="left:${(i * 37 + 9) % 100}%;background:${['#f7c23c','#fff','#ffe08a'][i % 3]};--x:${(i % 2 ? -1 : 1) * (20 + i * 5)}px;--t:${8 + i * 5 % 7}s;--d:${(i * 1.3 % 9).toFixed(1)}s"></i>`;
   curtain.innerHTML = o;
 };
 const ro = new ResizeObserver(drawCurtain); ro.observe(curtain); drawCurtain();
 
-{ // two linked garlands: A over B at one crossing, under at the other
-  const ring = (cx, ids, from, to) => {
+{ // her white garland and his black one, linked
+  const ring = (cls, cx, ids, from, to) => {
     let o = ''; const n = 20;
     for (let i = from; i < to; i++) {
       const a = i / n * Math.PI * 2;
       o += at(ids[i % ids.length], cx + 76 * Math.cos(a), 85 + 64 * Math.sin(a), 30);
     }
-    return o;
+    return `<g class="${cls}">${o}</g>`;
   };
-  $('rings').innerHTML = defs + ring(105, ['fo','fy'], 0, 20) + ring(205, ['fw','fw','fw','fo'], 0, 20) + ring(105, ['fo','fy'], 0, 5);
+  const W1 = ['fw','fw','fw','fy'], K = ['fk','fk','fk','fo'];
+  $('rings').innerHTML = ring('a', 105, W1, 0, 20) + ring('b', 205, K, 0, 20) + ring('a', 105, W1, 0, 5);
 }
+
+/* ---------- motion helpers ---------- */
+const burst = (el, n, spread) => {        // blue, gold, white and black petals
+  if (still || !el.animate) return;
+  const b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'), a = Math.random() * Math.PI * 2, d = spread * (.35 + Math.random() * .65);
+    s.className = 'bit'; s.style.background = ['#f7c23c','#fff','#6c9cff','#ffe08a','#0e0e12'][i % 5];
+    document.body.append(s);
+    const mx = x + Math.cos(a) * d, my = y + Math.sin(a) * d - spread * .4;
+    s.animate([{ transform: `translate(${x}px,${y}px) scale(.3)` }, { transform: `translate(${mx}px,${my}px) rotate(${a * 200}deg)`, offset: .35, easing: 'ease-in' },
+      { transform: `translate(${mx + 30 * Math.cos(a)}px,${my + spread * 1.6}px) rotate(${a * 500}deg)`, opacity: 0 }], { duration: 1300 + Math.random() * 900, easing: 'ease-out' }).onfinish = () => s.remove();
+  }
+};
+const countUp = (el, to, ms = 900) => {
+  if (still) { el.textContent = to; return; }
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / ms)); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
 
 /* ---------- details ---------- */
 $('strip').hidden = !W.draft;
+const fit = () => document.documentElement.style.setProperty('--strip', $('strip').offsetHeight + 'px');
+fit(); addEventListener('resize', fit);
 $('date').textContent = W.date || 'Date to come';
 $('venue').textContent = W.venue || 'Venue to come';
 if (W.address) {
@@ -280,20 +335,20 @@ if (W.address) {
   a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open in Maps';
   $('venue').append(p, a);
 }
-$('plan').innerHTML = W.schedule.map(s => `<li><b>${esc(s.time)}</b><span>${esc(s.what)}</span></li>`).join('');
+$('plan').innerHTML = W.schedule.map((s, i) => `<li style="--i:${i}"><b>${esc(s.time)}</b><span>${esc(s.what)}</span></li>`).join('');
 
 /* ---------- couple ---------- */
 $('story').textContent = W.story || 'Their story goes here: a few sentences on how Kavya and Suresh got to today.';
 const art = {
-  tea: `<rect width="320" height="400" fill="#f76707"/><circle cx="160" cy="190" r="120" fill="#ffb21e"/><rect y="290" width="320" height="110" fill="#8f0a3c"/>
+  tea: `<rect width="320" height="400" fill="#2f6af0"/><circle cx="160" cy="190" r="120" fill="#f7c23c"/><rect y="290" width="320" height="110" fill="#0b1f63"/>
     <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M100 176q-14-18 0-36t0-36"/><path d="M220 176q-14-18 0-36t0-36"/></g>
-    <path d="M58 200h84l-10 108H68Z" fill="#ffe1ea"/><path d="M61 232h78l-7 76H68Z" fill="#b5651d"/><path d="M178 200h84l-10 108h-64Z" fill="#ffe1ea"/><path d="M181 232h78l-7 76h-64Z" fill="#b5651d"/>`,
-  ring: `<rect width="320" height="400" fill="#b8124f"/><circle cx="160" cy="180" r="130" fill="#d63a74"/><path d="M60 250h200v84q0 16-16 16H76q-16 0-16-16Z" fill="#3d0a2a"/><path d="M60 250h200v26H60Z" fill="#5d1a43"/>
-    <circle cx="160" cy="196" r="54" fill="none" stroke="#ffb21e" stroke-width="13"/><path d="M60 250h200v26H60Z" fill="#5d1a43"/><path d="M132 112l14-20h28l14 20-28 34Z" fill="#fff"/><path d="M132 112h56l-28 34Z" fill="#ffc9da"/>`,
-  home: `<rect width="320" height="400" fill="#3d0a2a"/><circle cx="222" cy="116" r="40" fill="#ffe1ea"/><path d="M0 320q160-46 320 0v80H0Z" fill="#8f0a3c"/><path d="M70 210h180v130H70Z" fill="#d63a74"/><path d="M48 214 160 128l112 86Z" fill="#f76707"/>
-    <path d="M136 340v-62a24 24 0 0 1 48 0v62Z" fill="#ffb21e"/><rect x="88" y="236" width="32" height="34" rx="4" fill="#ffd05c"/><rect x="200" y="236" width="32" height="34" rx="4" fill="#ffd05c"/>`
+    <path d="M58 200h84l-10 108H68Z" fill="#fff"/><path d="M61 232h78l-7 76H68Z" fill="#c98508"/><path d="M178 200h84l-10 108h-64Z" fill="#fff"/><path d="M181 232h78l-7 76h-64Z" fill="#c98508"/>`,
+  ring: `<rect width="320" height="400" fill="#0b1f63"/><circle cx="160" cy="180" r="130" fill="#1a4bc4"/><path d="M60 250h200v84q0 16-16 16H76q-16 0-16-16Z" fill="#0e0e12"/><path d="M60 250h200v26H60Z" fill="#2b2b36"/>
+    <circle cx="160" cy="196" r="54" fill="none" stroke="#f7c23c" stroke-width="13"/><path d="M60 250h200v26H60Z" fill="#2b2b36"/><path d="M132 112l14-20h28l14 20-28 34Z" fill="#fff"/><path d="M132 112h56l-28 34Z" fill="#c3d1f2"/>`,
+  home: `<rect width="320" height="400" fill="#0e0e12"/><circle cx="222" cy="116" r="40" fill="#fff"/><path d="M0 320q160-46 320 0v80H0Z" fill="#0b1f63"/><path d="M70 210h180v130H70Z" fill="#1a4bc4"/><path d="M48 214 160 128l112 86Z" fill="#2f6af0"/>
+    <path d="M136 340v-62a24 24 0 0 1 48 0v62Z" fill="#f7c23c"/><rect x="88" y="236" width="32" height="34" rx="4" fill="#fff"/><rect x="200" y="236" width="32" height="34" rx="4" fill="#fff"/>`
 };
-$('reel').innerHTML = W.photos.map(p => `<figure>${p.src ? `<img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy">`
+$('reel').innerHTML = W.photos.map((p, i) => `<figure style="--i:${i}">${p.src ? `<img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy">`
   : `<svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p.art] || art.home}</svg>`}
   <figcaption>${esc(p.caption)}${p.src ? '' : '<small>Photo to come</small>'}</figcaption></figure>`).join('');
 $('reel').addEventListener('keydown', e => {
@@ -318,20 +373,43 @@ document.addEventListener('securitypolicyviolation', e => {
 });
 const NOPE = 'This preview can\u2019t connect to the leaderboard. Open the page in Safari or Chrome instead.';
 const secs = ms => (ms / 1000).toFixed(1) + ' s';
+const crown = '<svg viewBox="0 0 52 34" aria-hidden="true"><path d="M4 30 1 8l13 9L26 1l12 16 13-9-3 22Z" fill="#fff"/><path d="M4 30l-.8-6h45.6L48 30Z" fill="#0e0e12"/><circle cx="26" cy="17" r="3.5" fill="#1a4bc4"/></svg>';
+let shown = '', slots = [], seen = false;       // seen: the board has been scrolled into view
+const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th','st','nd','rd'][n % 10] || 'th');
 const drawBoard = list => {
   const mine = me && me.entry ? me.entry.id : '', where = r => r.table_no ? 'Table ' + esc(r.table_no) : '&nbsp;';
-  const top = list.slice(0, 3);
-  $('podium').innerHTML = [1, 0, 2].map(i => top[i] ? `<div class="p${i + 1}"><span class="big">${i + 1}</span><span><b>${esc(top[i].name)}${top[i].id === mine ? ' (you)' : ''}</b><br><small>${where(top[i])}</small></span><b>${+top[i].score}</b></div>` : '<span></span>').join('');
-  const row = i => { const r = list[i]; return `<li class="${r.id === mine ? 'me' : ''}"><span>${i + 1}</span><b>${esc(r.name)}${r.id === mine ? ' (you)' : ''}<small>${r.table_no ? where(r) + ', ' : ''}${secs(r.ms)}</small></b><span class="pts">${+r.score}</span></li>`; };
-  const my = list.findIndex(r => r.id === mine), out = [];
+  const my = list.findIndex(r => r.id === mine);
+  if (me && me.done && me.sent && my >= 0) $('sent').textContent = `You\u2019re on the leaderboard: ${nth(my + 1)} of ${list.length} so far.`;
+  const key = mine + JSON.stringify(list);
+  if (key === shown) return;                     // nothing changed, so nothing moves
+  const first = !shown; shown = key;
+  const top = list.slice(0, 3), now = top.map(r => r.id);
+  $('podium').innerHTML = [1, 0, 2].map(i => { const t = top[i]; return t ? `<div class="p${i + 1}${seen && slots[i] !== t.id ? ' up' : ''}">${i ? '' : crown}<span class="big">${i + 1}</span><span><b>${esc(t.name)}${t.id === mine ? ' (you)' : ''}</b><br><small>${where(t)}</small></span><b class="n">${+t.score}</b></div>` : '<span></span>'; }).join('');
+  slots = now;
+  const row = i => { const r = list[i]; return `<li data-id="${esc(r.id)}" class="${r.id === mine ? 'me' : ''}"><span>${i + 1}</span><b>${esc(r.name)}${r.id === mine ? ' (you)' : ''}<small>${r.table_no ? where(r) + ', ' : ''}${secs(r.ms)}</small></b><span class="pts">${+r.score}</span></li>`; };
+  const was = new Map([...$('rows').children].map(l => [l.dataset.id, l.offsetTop])), out = [];
   for (let i = 3; i < Math.min(list.length, 15); i++) out.push(row(i));
   if (my >= 15) out.push(row(my));
   $('rows').innerHTML = out.join('');
+  if (still || first || !seen) return;
+  for (const l of $('rows').children) {          // rows glide to their new places
+    const y = was.get(l.dataset.id);
+    if (y == null) l.animate([{ transform: 'translateX(-40px)', opacity: 0, backgroundColor: '#f7c23c' }, { backgroundColor: '#f7c23c66', offset: .5 }, {}], { duration: 1100, easing: 'ease-out' });
+    else if (y !== l.offsetTop) l.animate([{ transform: `translateY(${y - l.offsetTop}px)` }, {}], { duration: 700, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  }
 };
+const revealBoard = () => {                      // first time the board comes into view
+  if (seen || !shown) return;
+  seen = true;
+  for (const d of $('podium').querySelectorAll('div')) { d.classList.add('up'); const n = d.querySelector('.n'); countUp(n, +n.textContent, 1500); }
+  if (!still) [...$('rows').children].forEach((l, i) => l.animate([{ transform: 'translateX(40px)', opacity: 0 }, {}], { duration: 450, delay: 900 + i * 70, easing: 'ease-out', fill: 'backwards' }));
+  const w = $('podium').querySelector('.p1'); if (w) setTimeout(() => burst(w, 26, 150), still ? 0 : 1400);
+};
+let boardInView = false;
 const loadBoard = async () => {
   if (!live) {
     const list = samples.concat(me && me.entry ? [me.entry] : []).sort((a, b) => b.score - a.score || a.ms - b.ms);
-    drawBoard(list);
+    drawBoard(list); if (boardInView) revealBoard();
     $('bnote').textContent = 'Sample names. Scores from other phones appear once the leaderboard is connected.';
     return;
   }
@@ -339,7 +417,7 @@ const loadBoard = async () => {
     const r = await timed(api + '?select=id,name,table_no,score,ms&order=score.desc,ms.asc&limit=1000', { headers: head });
     if (!r.ok) throw 0;
     const list = await r.json();
-    drawBoard(list);
+    drawBoard(list); if (boardInView) revealBoard();
     $('bnote').textContent = list.length ? list.length + (list.length === 1 ? ' guest has' : ' guests have') + ' played. Ties go to the faster player.' : 'Nobody has played yet. Be the first.';
   } catch { $('bnote').textContent = blocked ? NOPE : 'Can\u2019t reach the leaderboard right now. Trying again shortly.'; }
 };
@@ -359,10 +437,12 @@ const ask = focus => {
   $('count').textContent = `Question ${me.i + 1} of ${N}`;
   $('fill').style.width = (me.i + (picked != null ? 1 : 0)) / N * 100 + '%';
   $('ask').textContent = q.q;
+  $('play').classList.remove('deal');
+  if (picked == null) { void $('play').offsetWidth; $('play').classList.add('deal'); }
   $('opts').innerHTML = q.options.map((o, i) => {
     const c = picked == null ? '' : i === q.answer ? 'right' : i === picked ? 'wrong' : 'dim';
     const t = c === 'right' ? 'Correct answer' : c === 'wrong' ? 'Your pick' : '';
-    return `<button type="button" data-i="${i}" class="${c}" ${picked != null ? 'disabled' : ''}>${esc(o)}${t ? `<small>${t}</small>` : ''}</button>`;
+    return `<button type="button" style="--i:${i}" data-i="${i}" class="${c}" ${picked != null ? 'disabled' : ''}>${esc(o)}${t ? `<small>${t}</small>` : ''}</button>`;
   }).join('');
   $('say').textContent = picked == null ? '' : (picked === q.answer ? 'Yes! 100 points.' : 'Not this time.') + (q.fact ? ' ' + q.fact : '');
   $('next').hidden = picked == null;
@@ -377,7 +457,10 @@ const finish = focus => {
   $('detail').textContent = `${right} of ${N} right in ${secs(e.ms)}`;
   $('again').hidden = W.onePlayPerPhone;
   $('sent').textContent = me.sent ? 'You\u2019re on the leaderboard.' : '';
-  if (focus) { $('cheer').focus({ preventScroll: true }); $('quiz').scrollIntoView(); }
+  if (focus) {
+    $('cheer').focus({ preventScroll: true }); $('quiz').scrollIntoView();
+    countUp($('total'), e.score, 1000); setTimeout(() => burst($('total'), 20 + right * 6, 230), 900);
+  }
   if (!me.sent) send();
 };
 let sending = false;
@@ -418,6 +501,7 @@ $('opts').onclick = e => {
   me.ms += Math.min(600000, Math.max(0, Date.now() - me.from));
   if (me.pick === W.quiz[me.i].answer) me.score += 100;
   save(); ask();
+  if (me.pick === W.quiz[me.i].answer) burst($('opts').querySelector('.right'), 18, 120);
   $('next').focus({ preventScroll: true });
   $('next').scrollIntoView({ block: 'nearest' });
 };
@@ -441,6 +525,11 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
 }), { rootMargin: '-45% 0px -54% 0px' });
 links.forEach(l => io.observe(document.querySelector(l.hash)));
+const enter = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); enter.unobserve(e.target); } }), { rootMargin: '0px 0px -25% 0px' });
+['today', 'couple'].forEach(id => enter.observe($(id)));
+const podiumIO = new IntersectionObserver(es => { boardInView = es[0].isIntersecting; if (boardInView) revealBoard(); }, { rootMargin: '0px 0px -20% 0px' });
+podiumIO.observe($('podium'));
+const heroIO = new IntersectionObserver(es => $('top').classList.toggle('off', !es[0].isIntersecting)); heroIO.observe($('top'));
 }
 </script>
 </body>
