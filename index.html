@@ -133,7 +133,6 @@ const WEDDING = {
 #join{display:grid;gap:18px;margin-top:22px}
 label{font-weight:600;display:grid;gap:6px}
 input{font:600 20px/1.2 Mukta,system-ui,sans-serif;min-height:54px;width:100%;border:2px solid #fff;border-radius:14px;padding:12px 16px;background:#fff;color:var(--ink)}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px}
 #err{color:var(--gold);font-weight:600}
 #play,#done{margin-top:6px;display:flex;flex-direction:column;flex:1}
 .bar{height:8px;border-radius:4px;background:#ffffff33;margin:8px 0 26px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .3s}
@@ -156,13 +155,10 @@ input{font:600 20px/1.2 Mukta,system-ui,sans-serif;min-height:54px;width:100%;bo
     <h2>How well do you know them?</h2>
     <p style="margin-top:14px" id="rules"></p>
     <form id="join" novalidate>
-      <div class="pair">
-        <label for="name">Your name<input id="name" maxlength="24" autocomplete="given-name" enterkeyhint="go" required></label>
-        <label for="table">Table<input id="table" maxlength="4" inputmode="numeric" autocomplete="off"></label>
-      </div>
+      <label for="name">Your name<input id="name" maxlength="24" autocomplete="given-name" enterkeyhint="go" required></label>
       <p id="err" role="alert" hidden>Add your name so we can put you on the leaderboard.</p>
       <button>Start</button>
-      <p class="note">Your name, table and score will show on the leaderboard for everyone here.</p>
+      <p class="note">Your name and score will show on the leaderboard for everyone here.</p>
     </form>
   </div>
   <div id="play" hidden>
@@ -220,8 +216,8 @@ nav a[aria-current]{border-color:var(--blue);color:var(--blue);font-weight:700}
 const W = WEDDING, $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
-  get(k){ try { return JSON.parse(localStorage.getItem('ks2-' + k)); } catch { return null; } },
-  set(k, v){ try { localStorage.setItem('ks2-' + k, JSON.stringify(v)); } catch {} }
+  get(k){ try { return JSON.parse(localStorage.getItem('ks3-' + k)); } catch { return null; } },
+  set(k, v){ try { localStorage.setItem('ks3-' + k, JSON.stringify(v)); } catch {} }
 };
 
 /* ---------- flowers ---------- */
@@ -314,7 +310,7 @@ $('plan').innerHTML = W.schedule.map((s, i) => `<li style="--i:${i}"><b>${esc(s.
 const live = !!(W.supabaseUrl && W.supabaseKey);
 const api = W.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/scores', head = { apikey: W.supabaseKey, 'Content-Type': 'application/json' };
 const samples = [['Asha','4',700,41000],['Uncle Ravi','2',600,52000],['Meera','7',600,58000],['Dev','4',500,39000],['Nina','9',400,47000],['Tom','1',300,61000]]
-  .map((r, i) => ({ id: 's' + i, name: r[0], table_no: r[1], score: r[2], ms: r[3] }));
+  .map((r, i) => ({ id: 's' + i, name: r[0], score: r[2], ms: r[3] }));
 const timed = (url, o = {}) => {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
   return fetch(url, { ...o, signal: c.signal }).finally(() => clearTimeout(t));
@@ -331,16 +327,16 @@ const crown = '<svg viewBox="0 0 52 34" aria-hidden="true"><path d="M4 30 1 8l13
 let shown = '', slots = [], seen = false;       // seen: the board has been scrolled into view
 const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th','st','nd','rd'][n % 10] || 'th');
 const drawBoard = list => {
-  const mine = me && me.entry ? me.entry.id : '', where = r => r.table_no ? 'Table ' + esc(r.table_no) : '&nbsp;';
+  const mine = me && me.entry ? me.entry.id : '';
   const my = list.findIndex(r => r.id === mine);
   if (me && me.done && me.sent && my >= 0) $('sent').textContent = `You\u2019re on the leaderboard: ${nth(my + 1)} of ${list.length} so far.`;
   const key = mine + JSON.stringify(list);
   if (key === shown) return;                     // nothing changed, so nothing moves
   const first = !shown; shown = key;
   const top = list.slice(0, 3), now = top.map(r => r.id);
-  $('podium').innerHTML = [1, 0, 2].map(i => { const t = top[i]; return t ? `<div class="p${i + 1}${seen && slots[i] !== t.id ? ' up' : ''}">${i ? '' : crown}<span class="big">${i + 1}</span><span><b>${esc(t.name)}${t.id === mine ? ' (you)' : ''}</b><br><small>${where(t)}</small></span><b class="n">${+t.score}</b></div>` : '<span></span>'; }).join('');
+  $('podium').innerHTML = [1, 0, 2].map(i => { const t = top[i]; return t ? `<div class="p${i + 1}${seen && slots[i] !== t.id ? ' up' : ''}">${i ? '' : crown}<span class="big">${i + 1}</span><span><b>${esc(t.name)}${t.id === mine ? ' (you)' : ''}</b><br><small>${secs(t.ms)}</small></span><b class="n">${+t.score}</b></div>` : '<span></span>'; }).join('');
   slots = now;
-  const row = i => { const r = list[i]; return `<li data-id="${esc(r.id)}" class="${r.id === mine ? 'me' : ''}"><span>${i + 1}</span><b>${esc(r.name)}${r.id === mine ? ' (you)' : ''}<small>${r.table_no ? where(r) + ', ' : ''}${secs(r.ms)}</small></b><span class="pts">${+r.score}</span></li>`; };
+  const row = i => { const r = list[i]; return `<li data-id="${esc(r.id)}" class="${r.id === mine ? 'me' : ''}"><span>${i + 1}</span><b>${esc(r.name)}${r.id === mine ? ' (you)' : ''}<small>${secs(r.ms)}</small></b><span class="pts">${+r.score}</span></li>`; };
   const was = new Map([...$('rows').children].map(l => [l.dataset.id, l.offsetTop])), out = [];
   for (let i = 3; i < Math.min(list.length, 15); i++) out.push(row(i));
   if (my >= 15) out.push(row(my));
@@ -368,7 +364,7 @@ const loadBoard = async () => {
     return;
   }
   try {
-    const r = await timed(api + '?select=id,name,table_no,score,ms&order=score.desc,ms.asc&limit=1000', { headers: head });
+    const r = await timed(api + '?select=id,name,score,ms&order=score.desc,ms.asc&limit=1000', { headers: head });
     if (!r.ok) throw 0;
     const list = await r.json();
     drawBoard(list); if (boardInView) revealBoard();
@@ -436,16 +432,15 @@ const send = async () => {
 $('retry').onclick = send;
 addEventListener('online', send);
 
-const draft = store.get('form') || {}, fromQR = new URLSearchParams(location.search).get('t');
+const draft = store.get('form') || {};
 $('name').value = draft.name || '';
-$('table').value = (fromQR || draft.table || '').slice(0, 4);   // index.html?t=7 fills in table 7
-$('join').addEventListener('input', () => { $('err').hidden = true; store.set('form', { name: $('name').value, table: $('table').value }); });
+$('join').addEventListener('input', () => { $('err').hidden = true; store.set('form', { name: $('name').value }); });
 $('join').onsubmit = e => {
   e.preventDefault();
   const name = $('name').value.trim();
   if (!name) { $('err').hidden = false; $('name').focus(); return; }
   document.activeElement.blur();
-  me = { name, table: $('table').value.trim(), i: 0, score: 0, ms: 0, pick: null, from: Date.now() };
+  me = { name, i: 0, score: 0, ms: 0, pick: null, from: Date.now() };
   save(); ask(true);
 };
 $('opts').onclick = e => {
@@ -463,7 +458,7 @@ $('next').onclick = () => {
   me.i++; me.pick = null; me.from = Date.now();
   if (me.i < N) { save(); return ask(true); }
   me.done = true;
-  me.entry = { id: newId(), name: me.name, table_no: me.table || null, score: me.score, ms: Math.round(me.ms) };
+  me.entry = { id: newId(), name: me.name, score: me.score, ms: Math.round(me.ms) };
   save(); finish(true);
 };
 $('again').onclick = () => { me = null; save(); $('name').value = ''; show('intro'); $('quiz').scrollIntoView(); };
