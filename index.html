@@ -45,13 +45,16 @@ const WEDDING = {
 
   story: "",                   // two or three sentences about how they got here
 
-  schedule: [                  // SAMPLE running order
-    { time: "6:00 pm",  what: "Doors and drinks" },
-    { time: "7:00 pm",  what: "Kavya and Suresh arrive" },
-    { time: "7:30 pm",  what: "Dinner is served" },
-    { time: "8:30 pm",  what: "Toasts" },
-    { time: "9:00 pm",  what: "Quiz winners announced" },
-    { time: "9:15 pm",  what: "Dance floor opens" }
+  // Rain plan (all indoors), key moments only. note is optional small text.
+  schedule: [
+    { time: "3:00 pm", what: "Guests arrive", note: "Come in and find your seat" },
+    { time: "4:00 pm", what: "Kavya and Suresh walk in" },
+    { time: "Then",    what: "Ring exchange" },
+    { time: "4:30 pm", what: "Photos with the couple", note: "At the indoor backdrop" },
+    { time: "5:15 pm", what: "Sparkler moment" },
+    { time: "5:30 pm", what: "Cake cutting" },
+    { time: "5:45 pm", what: "Dinner", note: "Stop by the Polaroid booth and sign the guest book" },
+    { time: "6:15 pm", what: "Cake is served" }
   ],
 
   // Put photos next to this file and name them, e.g. src: "photo1.jpg"
@@ -103,7 +106,7 @@ const WEDDING = {
 .hero .btn{width:min(100%,320px)}
 @media(max-height:660px){.hero h1{padding-top:112px;font-size:58px}#rings{width:200px}}
 </style>
-<div class="strip" id="strip" hidden>Preview: the running order and quiz are samples</div>
+<div class="strip" id="strip" hidden>Preview: the quiz questions are samples</div>
 <header class="hero" id="top">
   <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
   <div id="curtain" aria-hidden="true"></div>
@@ -124,7 +127,7 @@ const WEDDING = {
 #plan li::before{content:"";position:absolute;left:0;top:19px;width:20px;height:20px;border-radius:50%;background:var(--white);border:5px solid var(--blue)}
 .in #plan::before{animation:grow 1.3s ease-out}.in #plan li{animation:slide .5s calc(var(--i)*.13s) backwards}
 @keyframes grow{from{transform:scaleY(0)}}
-#plan b{font-weight:600}#plan span{font-size:20px;font-weight:700;line-height:1.25}
+#plan small{display:block;font-size:16px;font-weight:400;line-height:1.35;margin-top:2px}#plan b{font-weight:600}#plan span{font-size:20px;font-weight:700;line-height:1.25}
 </style>
 <section id="today">
   <h2>The celebration</h2>
@@ -335,7 +338,7 @@ if (W.address) {
   a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open in Maps';
   $('venue').append(p, a);
 }
-$('plan').innerHTML = W.schedule.map((s, i) => `<li style="--i:${i}"><b>${esc(s.time)}</b><span>${esc(s.what)}</span></li>`).join('');
+$('plan').innerHTML = W.schedule.map((s, i) => `<li style="--i:${i}"><b>${esc(s.time)}</b><span>${esc(s.what)}${s.note ? `<small>${esc(s.note)}</small>` : ''}</span></li>`).join('');
 
 /* ---------- couple ---------- */
 $('story').textContent = W.story || 'Their story goes here: a few sentences on how Kavya and Suresh got to today.';
